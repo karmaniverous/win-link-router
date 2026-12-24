@@ -1,7 +1,7 @@
 /**
  * Requirements addressed:
  * - Share message includes scheme (link type) and target derived from template label.
- * - X share mentions @karmaniverous.
+ * - X share mentions \@karmaniverous.
  */
 import { REPO_URL } from './shareNagConstants';
 

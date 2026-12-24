@@ -42,10 +42,8 @@ export function formatRouteFailureBanner(
       return `Routing failed: template ${result.templateId} render error (${result.scheme}).`;
     case 'openFailed':
       return `Routing failed: could not open any target (${result.scheme}).`;
-    default: {
-      const exhaustive: never = result;
-      void exhaustive;
+    default:
+      result satisfies never;
       return 'Routing failed: unknown error.';
-    }
   }
 }

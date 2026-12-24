@@ -3,7 +3,7 @@
  * - Register as a candidate handler per configured scheme under HKCU (no admin).
  * - Do not set defaults programmatically; only detect default status.
  * - Detect default status robustly via UserChoice ProgId compare (including
- *   Applications\<exe>.exe ProgIds when applicable).
+ *   `Applications\<exe>.exe` ProgIds when applicable).
  * - Some newer Windows builds store the effective default under UserChoiceLatest;
  *   callers should use a helper that prefers UserChoiceLatest when present.
  * - List schemes the app is registered for from its own Capabilities.

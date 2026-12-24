@@ -1,7 +1,7 @@
 /**
  * Requirements addressed:
  * - Detect Windows default-handler status robustly based on UserChoice ProgId.
- * - Treat Applications\<exe>.exe ProgIds as "default" when they resolve to the
+ * - Treat `Applications\<exe>.exe` ProgIds as "default" when they resolve to the
  *   current packaged executable (common for classic Win32 registrations).
  * - Keep the interpretation logic pure/testable (no registry IO).
  */

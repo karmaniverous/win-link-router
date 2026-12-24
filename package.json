@@ -1,11 +1,5 @@
 {
   "author": "Jason Williscroft",
-  "auto-changelog": {
-    "output": "CHANGELOG.md",
-    "unreleased": true,
-    "commitLimit": false,
-    "hideCredit": true
-  },
   "bugs": {
     "url": "https://github.com/karmaniverous/win-link-router/issues"
   },
@@ -13,18 +7,17 @@
     "@mantine/core": "^8.3.12",
     "@mantine/hooks": "^8.3.12",
     "@tabler/icons-react": "^3.36.1",
-    "@vitejs/plugin-react": "^5.1.2",
-    "decode-uri-component": "^0.4.1",
+    "decode-uri-component": "^0.5.1",
     "electron-squirrel-startup": "^1.0.1",
-    "handlebars": "^4.7.8",
+    "handlebars": "^4.7.10",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-github-btn": "^1.4.0",
-    "zod": "^4.3.5"
+    "zod": "^4.6.7"
   },
   "description": "A Windows desktop app that routes protocol links (e.g. tel:) to configurable apps/URLs using rules and fallbacks.",
   "devDependencies": {
-    "@dotenvx/dotenvx": "^1.51.4",
+    "@dotenvx/dotenvx": "^2.38.2",
     "@electron-forge/cli": "^7.11.1",
     "@electron-forge/maker-deb": "^7.11.1",
     "@electron-forge/maker-rpm": "^7.11.1",
@@ -33,34 +26,29 @@
     "@electron-forge/plugin-vite": "^7.11.1",
     "@electron-forge/shared-types": "^7.11.1",
     "@electron/fuses": "^2.0.0",
-    "@eslint/js": "^9.39.2",
+    "@karmaniverous/repo-tools": "^0.4.2",
     "@testing-library/react": "^16.3.1",
     "@testing-library/user-event": "^14.6.1",
     "@types/electron-squirrel-startup": "^1.0.2",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.2.8",
     "@types/react-dom": "^19.2.3",
-    "@vitest/eslint-plugin": "^1.6.6",
-    "auto-changelog": "^2.5.0",
+    "@vitejs/plugin-react": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "electron": "39.2.7",
-    "eslint": "^9.39.2",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-import-resolver-typescript": "^4.4.4",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-prettier": "^5.5.4",
-    "eslint-plugin-simple-import-sort": "^12.1.1",
-    "globals": "^17.0.0",
+    "eslint": "^10.17.0",
+    "git-cliff": "^2.14.2",
     "jsdom": "^27.4.0",
-    "knip": "^5.80.2",
-    "lefthook": "^2.0.15",
-    "prettier": "^3.7.4",
-    "release-it": "^19.2.3",
-    "typescript": "~5.9.3",
-    "typescript-eslint": "^8.53.0",
+    "knip": "^6.57.0",
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3",
+    "release-it": "^21.3.0",
+    "typescript": "^6.0.3",
     "vite": "^7.3.1",
-    "vitest": "^4.0.17"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "homepage": "https://github.com/karmaniverous/win-link-router#readme",
   "keywords": [
@@ -81,57 +69,28 @@
   "main": ".vite/build/main.js",
   "name": "@karmaniverous/win-link-router",
   "productName": "win-link-router",
-  "release-it": {
-    "git": {
-      "changelog": "npx auto-changelog --stdout --template https://raw.githubusercontent.com/release-it/release-it/main/templates/changelog-compact.hbs",
-      "commitMessage": "chore: release v${version}",
-      "requireBranch": "main",
-      "tagName": "v${version}"
-    },
-    "github": {
-      "release": true,
-      "releaseName": "v${version}",
-      "assets": [
-        "out/make/**/RELEASES",
-        "out/make/**/*.nupkg",
-        "out/make/**/*.exe"
-      ]
-    },
-    "hooks": {
-      "after:init": [
-        "npm run typecheck",
-        "npm run lint",
-        "npm run test"
-      ],
-      "before:github:release": [
-        "npm run make"
-      ],
-      "after:release": [
-        "git switch -c release/${version}",
-        "git push -u origin release/${version}",
-        "git switch ${branchName}"
-      ]
-    },
-    "npm": {
-      "publish": false
-    }
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/karmaniverous/win-link-router"
   },
   "scripts": {
-    "changelog": "auto-changelog",
+    "changelog": "repo-tools changelog",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
     "knip": "knip",
     "lint": "eslint .",
-    "lint:fix": "npm run lint -- --fix .",
+    "lint:fix": "eslint --fix .",
     "make": "electron-forge make",
     "package": "electron-forge package",
     "release": "dotenvx run -f .env.local -- release-it",
-    "release:pre": "dotenvx run -f .env.local -- release-it --no-git.requireBranch --github.prerelease --preRelease",
+    "release:pre": "dotenvx run -f .env.local -- release-it --github.preRelease --preRelease --no-git.requireBranch",
     "start": "electron-forge start",
+    "sync": "repo-tools sync",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc",
+    "verify": "npm run sync -- --check && npm run format && npm run lint && npm run typecheck && npm run knip && npm run test && npm run build --if-present && npm run docs --if-present && npm run verify:repo --if-present"
   },
-  "version": "0.2.2"
+  "version": "0.2.2",
+  "private": true,
+  "prettier": "@karmaniverous/repo-tools/prettier"
 }

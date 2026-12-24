@@ -35,7 +35,6 @@ export function buildStartMenuShortcutTarget(opts: { exePath: string }): {
   target: string;
   args: string;
 } {
-  void opts;
   return { target: opts.exePath, args: '' };
 }
 

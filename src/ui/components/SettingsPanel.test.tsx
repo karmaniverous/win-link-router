@@ -26,7 +26,7 @@ function createDummyApi(): {
         importSchemes: vi.fn(),
       },
       settings: {
-        set: settingsSet as unknown as WinLinkRouterApi['settings']['set'],
+        set: settingsSet,
         pickSharedConfigPath: vi.fn(),
       },
       presets: {

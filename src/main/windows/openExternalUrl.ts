@@ -13,7 +13,9 @@ function parseHttpUrl(url: string): URL {
     }
     return parsed;
   } catch (err) {
-    throw new Error(`Invalid external URL: ${(err as Error).message}`);
+    throw new Error(`Invalid external URL: ${(err as Error).message}`, {
+      cause: err,
+    });
   }
 }
 

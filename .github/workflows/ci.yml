@@ -1,0 +1,34 @@
+name: CI
+
+# Every repo's caller has this shape; only the with: block is the repo's own:
+# the commands CI runs, and any setting it changes. The inputs are listed at
+# https://github.com/karmaniverous/ci#inputs.
+
+on:
+  pull_request:
+  push:
+    branches: [main, prod, 'release/**']
+    tags: ['*.*.*', '**/*.*.*']
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  id-token: write
+  pages: write
+  packages: read
+
+jobs:
+  ci:
+    uses: karmaniverous/ci/.github/workflows/ci.yml@v1
+    secrets: inherit
+    with:
+      # The installer is what a release ships, so every run builds it too.
+      package-commands: '["npm run verify", "npm run make"]'
+      # The app is for Windows only, and some of its tests expect Windows paths.
+      os: '["windows-latest"]'

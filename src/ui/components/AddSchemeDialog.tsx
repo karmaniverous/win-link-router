@@ -87,7 +87,7 @@ export function AddSchemeDialog(props: {
     try {
       if (!raw.trim()) return null;
       return normalizeScheme(raw);
-    } catch (_err) {
+    } catch {
       return null;
     }
   }, [raw]);
@@ -97,8 +97,8 @@ export function AddSchemeDialog(props: {
       if (!raw.trim()) return null;
       normalizeScheme(raw);
       return null;
-    } catch (_err) {
-      return (_err as Error).message;
+    } catch (err) {
+      return (err as Error).message;
     }
   }, [raw]);
 

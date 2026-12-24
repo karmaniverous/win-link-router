@@ -196,9 +196,7 @@ export class UpdateRuntime {
 
     emitter.on(
       'update-downloaded',
-      (event: unknown, releaseNotes: unknown, releaseName: unknown) => {
-        void event;
-        void releaseNotes;
+      (_event: unknown, _releaseNotes: unknown, releaseName: unknown) => {
         const downloaded =
           extractVersionLike(releaseName) ?? this.status.availableVersion;
         this.status.stage = 'downloaded';
