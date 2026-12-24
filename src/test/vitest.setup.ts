@@ -14,12 +14,10 @@ if (typeof window !== 'undefined') {
         matches: false,
         media: query,
         onchange: null,
-        addListener: () => undefined, // deprecated
-        removeListener: () => undefined, // deprecated
         addEventListener: () => undefined,
         removeEventListener: () => undefined,
         dispatchEvent: () => false,
-      };
+      } as unknown as MediaQueryList;
     };
   }
 
@@ -37,8 +35,7 @@ if (typeof window !== 'undefined') {
       }
     }
 
-    window.ResizeObserver =
-      ResizeObserverMock as unknown as typeof ResizeObserver;
+    window.ResizeObserver = ResizeObserverMock;
     (
       globalThis as unknown as { ResizeObserver?: typeof ResizeObserver }
     ).ResizeObserver = window.ResizeObserver;

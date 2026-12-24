@@ -1,18 +1,11 @@
 {
+  "extends": [
+    "@karmaniverous/repo-tools/tsconfig/base.json",
+    "@karmaniverous/repo-tools/tsconfig/app.json"
+  ],
   "compilerOptions": {
-    "allowJs": true,
-    "baseUrl": ".",
-    "esModuleInterop": true,
-    "jsx": "react-jsx",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "noEmit": true,
-    "noImplicitAny": true,
-    "outDir": "dist",
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "strictNullChecks": true,
-    "target": "ESNext"
-  }
+    "tsBuildInfoFile": "./.tsbuildinfo"
+  },
+  "exclude": [".vite", "coverage", "dist", "docs", "node_modules", "out"],
+  "include": ["**/*", ".release-it.ts"]
 }

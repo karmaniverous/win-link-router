@@ -35,7 +35,7 @@ export function ShareWindow() {
       .getContext()
       .then((res) => {
         if (cancelled) return;
-        setContext(res.context as ShareContext | null);
+        setContext(res.context);
         setError(null);
       })
       .catch((err: unknown) => {

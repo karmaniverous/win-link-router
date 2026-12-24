@@ -24,7 +24,7 @@ export function normalizeIncomingUri(rawUri: string): NormalizedIncomingUri {
   const schemePlusColon = rawUri.slice(0, idx + 1);
   const rest = rawUri.slice(idx + 1);
 
-  let decodedRest = rest;
+  let decodedRest: string;
   try {
     decodedRest = decodeUriComponent(rest);
   } catch {

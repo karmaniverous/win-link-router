@@ -28,11 +28,10 @@ describe('AboutWindow', () => {
       settings: {
         set: vi.fn().mockResolvedValue({ ok: true as const }),
         pickSharedConfigPath: vi.fn(),
-      } as unknown as WinLinkRouterApi['settings'],
+      },
     };
 
-    (window as unknown as { winLinkRouter?: unknown }).winLinkRouter =
-      api as WinLinkRouterApi;
+    (window as unknown as { winLinkRouter?: unknown }).winLinkRouter = api;
 
     render(
       <MantineTestProvider>

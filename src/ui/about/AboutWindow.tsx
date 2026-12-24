@@ -92,7 +92,7 @@ export function AboutWindow() {
   const refreshStatus = useCallback(async () => {
     if (!api) return;
     const res = await api.updates.getStatus();
-    setStatus(res.status as UpdateStatus);
+    setStatus(res.status);
   }, [api]);
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export function AboutWindow() {
       try {
         const res = await api.updates.getStatus();
         if (cancelled) return;
-        setStatus(res.status as UpdateStatus);
+        setStatus(res.status);
         setError(null);
       } catch (err) {
         if (cancelled) return;

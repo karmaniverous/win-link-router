@@ -30,8 +30,7 @@ describe('ShareWindow', () => {
       },
     };
 
-    (window as unknown as { winLinkRouter?: unknown }).winLinkRouter =
-      api as WinLinkRouterApi;
+    (window as unknown as { winLinkRouter?: unknown }).winLinkRouter = api;
 
     render(
       <MantineTestProvider>

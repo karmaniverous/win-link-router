@@ -3,7 +3,7 @@
  * - Share window is separate (manual + nag) and opened via IPC.
  * - After every NAG_INTERVAL successful routes, show a post-route nag window.
  * - Store nag state in a separate userData file (not config/import/export).
- * - Message uses scheme + template label; X mentions @karmaniverous.
+ * - Message uses scheme + template label; X mentions \@karmaniverous.
  */
 import type { BrowserWindow, IpcMain } from 'electron';
 
@@ -16,7 +16,7 @@ import {
   deriveShareSubjectFromConfig,
   deriveShareSubjectFromRouteResult,
 } from './shareSubject';
-import { buildShareUrl, type SharePlatform } from './shareUrls';
+import { buildShareUrl } from './shareUrls';
 import {
   type ShareContext,
   ShareWindowController,
@@ -92,7 +92,7 @@ export class ShareRuntime {
       this.winController.close();
 
       const url = buildShareUrl({
-        platform: platform as SharePlatform,
+        platform,
         scheme: ctx.scheme,
         templateLabel: ctx.templateLabel,
       });

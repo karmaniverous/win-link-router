@@ -1,4 +1,13 @@
 {
+  "js/ts.preferences.importModuleSpecifierEnding": "minimal",
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "plantuml.exportFormat": "",
+  "plantuml.exportIncludeFolderHeirarchy": true,
+  "plantuml.exportSubFolder": false,
+  "plantuml.render": "Local",
+  "prettier.prettierPath": "./node_modules/prettier",
+  "prettier.singleQuote": true,
   "[markdown]": {
     "editor.wordWrap": "bounded"
   },

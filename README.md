@@ -101,8 +101,7 @@ This is where you configure schemes and templates, and manage lifecycle settings
 
 - enabled toggle (power)
 - registration toggle
-- default status indicator (default / not default / unknown)
-  Also show the info tooltip content once (expected/actual ProgId), but redact any sensitive paths if present.
+- default status indicator (default / not default / unknown) Also show the info tooltip content once (expected/actual ProgId), but redact any sensitive paths if present.
 
 #### Add a scheme
 
@@ -144,8 +143,7 @@ Templates are tried top-to-bottom (enabled templates only). You can:
 
 - Extractor pattern + Flags
 - At least two templates (WhatsApp Desktop + WhatsApp Web)
-- Reorder controls and enable/disable (power) icons
-  Use a non-personal sample URI in any visible fields.
+- Reorder controls and enable/disable (power) icons Use a non-personal sample URI in any visible fields.
 
 ### Template helpers you can use
 
@@ -291,6 +289,22 @@ Open **Help → About** to:
 - Configuration and logs are stored per-user in the app’s data folder.
 - Routing logs default to **redacted** mode (recommended).
 - If you enable full logging, logs may include sensitive payloads and targets.
+
+## Development
+
+You need Windows and Node.js 24.15 or later.
+
+```bash
+npm install
+npx lefthook install # the Git hooks
+npm start            # run the app
+npm run verify       # every check: run it before each push
+npm run make         # build the installer into out/make
+```
+
+The tool configs, scripts and Git hooks come from [`@karmaniverous/repo-tools`](https://github.com/karmaniverous/repo-tools), and CI from [`karmaniverous/ci`](https://github.com/karmaniverous/ci). CI runs `verify` and builds the installer on Windows.
+
+To release, copy `.env.local.template` to `.env.local` once and put a GitHub token in it. Then run `npm run release` on Windows, on an up-to-date `main`. It bumps the version, writes `CHANGELOG.md`, builds the installer and attaches it to a new GitHub release, where installed copies of the app find the update.
 
 ## Support
 

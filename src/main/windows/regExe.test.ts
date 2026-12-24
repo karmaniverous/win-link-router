@@ -1,14 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const execFileMock = vi.fn(
-  (file: unknown, args: unknown, optsOrCb: unknown, cbMaybe?: unknown) => {
+  (_file: unknown, _args: unknown, optsOrCb: unknown, cbMaybe?: unknown) => {
     const cb =
       typeof optsOrCb === 'function'
         ? (optsOrCb as (err: unknown, stdout: string, stderr: string) => void)
         : (cbMaybe as (err: unknown, stdout: string, stderr: string) => void);
     if (typeof cb === 'function') cb(null, '', '');
-    void file;
-    void args;
     return;
   },
 );
