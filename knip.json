@@ -10,5 +10,5 @@
     "src/renderer.tsx",
     "src/**/*.test.{ts,tsx}"
   ],
-  "ignore": ["out/**", "dist/**", ".vite/**", ".stan/**", "coverage/**"]
+  "ignore": ["out/**", "dist/**", ".vite/**", "coverage/**"]
 }

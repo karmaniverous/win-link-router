@@ -91,14 +91,5 @@ typings/
 # Electron-Forge
 out/
 
-# STAN
-.stan/output/
-.stan/diff/
-.stan/dist/
-.stan/imports/
-.stan/patch/
-.stan/system/facet.state.json
-.stan/system/.docs.meta.json
-
 # Local secrets
 *.local
