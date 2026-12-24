@@ -292,7 +292,7 @@ Open **Help → About** to:
 
 ## Development
 
-You need Windows and Node.js 24 or later.
+You need Windows and Node.js 24.15 or later.
 
 ```bash
 npm install
