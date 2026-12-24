@@ -13,7 +13,6 @@ export default defineConfig([
     ignores: [
       '**/node_modules/**',
       '**/*.d.ts',
-      '.stan/**',
       '.vite/**',
       'coverage/**',
       'dist/**',
