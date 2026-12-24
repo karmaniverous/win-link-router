@@ -304,7 +304,7 @@ npm run make         # build the installer into out/make
 
 The tool configs, scripts and Git hooks come from [`@karmaniverous/repo-tools`](https://github.com/karmaniverous/repo-tools), and CI from [`karmaniverous/ci`](https://github.com/karmaniverous/ci). CI runs `verify` and builds the installer on Windows.
 
-To release, copy `.env.local.template` to `.env.local` once and put a GitHub token in it. Then run `npm run release` on Windows, on an up-to-date `main`. It bumps the version, writes `CHANGELOG.md`, builds the installer and attaches it to a new GitHub release, where installed copies of the app find the update.
+To release, copy `.env.local.template` to `.env.local` once and put a GitHub token in it. Then run `npm run release` on Windows, on an up-to-date `main`. It bumps the version, builds the installer, writes `CHANGELOG.md` and attaches the installer to a new GitHub release, where installed copies of the app find the update. If the installer fails to build, the release stops before it commits, tags or pushes anything: run `git restore package.json package-lock.json` before you try again.
 
 ## Support
 
